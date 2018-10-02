@@ -21,9 +21,12 @@ Nevertheless, We foresee that MoRa should integrate with **TTN** in the next fut
 
 ## Achitecture
 Ours is a minimalist but complete LoRaWAN network implementation and therefore it follows its standard architecture.
-Our implementation includes a **node**, a **gateway** ed a server including both **Network Server** and "Application Server" functions. 
 
-_figure_
+![MoRa Architecture](https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/Arch01.png)
+
+Our implementation includes a **node**, a **gateway** and a server including both **Network Server** and "Application Server" functions. 
+
+![Deployment](https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/Deploy1.png)
 
 ## The Node
 
