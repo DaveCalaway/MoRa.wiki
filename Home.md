@@ -4,4 +4,4 @@ MoRa è un repository di software, configurazione hardware e documentazione rela
 
 Le risorse del repository sono utilizzate per la realizzazione di dimostrativi e/o basi iniziali di ulteriori progetti che utilizzino **LoRaWAN** come infrastruttura di comunicazione digitale per l'**Internet delle Cose**.
 
-
+Cos'è [[LoRa]] e [[LoRaWAN]].
