@@ -32,6 +32,6 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 
 ## The Gateway
 
-## The Network Server and Application Server
+## The Network Server
 
 ## #1 Demo implementation
