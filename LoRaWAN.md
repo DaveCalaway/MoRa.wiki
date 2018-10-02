@@ -1,10 +1,11 @@
-**LoRaWAN** sta per **LoRa Wide Area Network**, una rete digitale a copertura geografica che utilizza la modulazione [[LoRa]] per mettere in comunicazione i **nodi** (dispositivi) con le **applicazioni**. 
+**LoRaWAN** stands for **LoRa Wide Area Network**, a digital network covering geographic areas and using [[LoRa]] modulation to connect **nodes** (devices) with **applications**. 
 
-## Architettura generale di una rete LoRaWAN
+## General architecture of a LoRaWAN network
 
-Gli elementi fondamentali di una infrastruttura di rete LoRaWAN sono i seguenti:
-* **Dispositivi**: Apparecchi di varia natura che realizzano la parte fisica di una rete IoT: sensori, attuatori, display e quant'altro, dotati di collegamento radio con modulazione [[LoRa]].
-* **Gateway**: Sono elementi che fanno da tramite tra la comunicazione LoRa dei dispositivi e la rete Internet. Una rete LoRa può avere molti gateway per coprire diverse aree geografiche non raggiungibili con un singolo collegamento radio LoRa. La comunicazione tra dispositivi e gateway è **"a stella"**, nel senso che ciascun nodo comunica con uno e un solo gateway alla volta e non c'è instradamento tra nodi. 
-Il gateway include un software chiamato **"Packet forwarder"** che traduce un pacchetto dati trasmesso in LoRa in un pacchetto dati [TCP/IP](https://it.wikipedia.org/wiki/Suite_di_protocolli_Internet) instradabile su Internet.
-* **Network Server**: Un sistema software che gestisce i servizi fondamentali per integrare integrare i dispositivi con l'infrastruttura di rete. Si occupano, ad esempio, della gestione dello stato dei gateway, della sicurezza, dell'instradamento delle informazioni da e verso le applicazioni, ecc. Il Network Server comunica con i gateway attraverso la rete Internet.
-* **Application Server**: Uno o più sistemi software che permettono la realizzazione di applicazioni IoT utilizzando l'infrastruttura LoRaWAN. Su di essi sono installate le componenti software legate alle singole applicazioni oppure software che traducono e/o inoltrano le comunicazioni verso server esterni all'infrastruttura.  
+The following are the fundamental items making up a LoRaWAN network infrastructure:
+* **Nodes**: Devices of diverse nature implementing the physical parts of a IoT network: sensors, actuators, display e many others, all having a radio link using [[LoRa]] modulation.
+* **Gateway**: Items bridging between the LoRa devices communication and the Internet. A LoRaWAN network may have many gateways to cover several geographical areas which are not connectable with a single LoRa radio link. Communication between gateways and device has a "star topology", meaning that each node communicates with one and only one gateway at time and there is no routing among nodes. 
+The gateway includes a software component called the **"Packet forwarder"** translating each data packet from a LoRa link into a [TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite) data packet routed on the Internet and vice-versa.
+* **Network Server**: A software system managing the fundamental services needed to integrate devices and applications with the network infrastructure. They handle, for example, the gateways' status tracking, 
+communication secuirty, data routing to and from applications, etc. The Network Server communicates with gateways through the Internet.
+* **Application Server**: One or more software systems enabling IoT applications implementation by means of the LoRaWAN infrastructure. These systems host the software components specific for the individual applications or components translating and/or forwarding data communication towards servers external to the infrastructure. They handle the end-2-end application logic between all the actors of a networked application, from nodes to users. 
