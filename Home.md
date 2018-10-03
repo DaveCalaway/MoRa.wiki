@@ -41,6 +41,13 @@ Our Gateway #1 components are:
 - **868MHz antenna** - any antenna will be ok provided that it is designed for the 868MHZ ISM band. The antenna needs a adaptation cable to be connected to the micro-FL connector on the IC880a card.
 - An **electrical outdoor IP67 box** to include all the listed devices. We chose to take a fairly bigger SCAME box in order to possibly allocate more hardware in a possible on-the field deployment.
 
+The integration and installation guide is fully on the [TTN-ZH wiki](https://github.com/ttn-zh/ic880a-gateway/wiki), so please follow that carefully.
+
+If using the **connection backplane**, be **careful to connect the Raspberry pins in the correct alignment**: that's because when mounting it, the connector on the Raspberry is hidden under the backplane and not easily visible.
+
+
+
+
 ## The Network Server
 
 ## #1 Demo implementation
