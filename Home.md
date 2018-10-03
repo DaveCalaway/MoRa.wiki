@@ -2,7 +2,7 @@
 
 # Welcome to the MoRa wiki.
 
-MoRa is a repository including software, hardware configuration and documentation related to the expermenting activities about **LoRa/LoRaWAN** technologu carried out in Modena by **Davide Gariselli** and **Alberto Trentadue**.
+MoRa is a repository including software, hardware configuration and documentation related to the expermenting activities about **LoRa/LoRaWAN** technology carried out in Modena by **Davide Gariselli** and **Alberto Trentadue**.
 
 Repository's resources can be used to implement demos and/or kick-starters for further projects using  **LoRaWAN** as digital communication infrastructure for the **Internet of Things (IoT)**.
 
@@ -56,7 +56,65 @@ When using the **connection backplane**, be **careful to connect the Raspberry p
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/IC880_BOX.jpg" width="640" />
 </p>
 
+### Gateway software installation
 
+It is recommended to create a specific user on the Raspberry to run the gateway software.
+We created a login named "lora" and having possibility to use the "sudo" command (i.e. configured in the `/etc/sudoers` file):
+
+`$ sudo visudo`
+
+Add the line `lora ALL=(ALL) NOPASSWD: ALL`
+
+For the software installation it is needed to have the Raspberry Pi3 connected to the Internet. Just connect the ETH interface to an Internet router. You can also use the on-board WiFi interface, but remember to deactivate it before actual LoRa operation.
+
+Make sure you have an updated Raspbian installation
+
+`$ sudo apt-get update`
+
+`$ sudo apt-get upgrade`
+
+It is neccessary to **activate the SPI** functionaity in the Raspberry Pi using the `raspi-config` utility.
+It is also recommended to activate the locales for english (GB) and italian (IT) localization by:
+
+`$ sudo dpkg-reconfigure locales`
+
+`$ sudo dpkg-reconfigure tzdata`
+
+You will need the git software to compile the **Packet Forwarder** software.
+
+`$ sudo apt-get install git`
+
+For the subsequent software installation it is recommended to follow from chapter 2 of the "IC880 Quick Start Guide" PDF file. It can be found on the Internet, [for example here](https://webshop.ideetron.nl/Files/3/1000/1211/Attachments/Product/g8VXtyg094107xP4XTa4Ot095y24E31j.pdf).
+
+The needed software, including the Packet Forwarder, is available from the [LoRa Net Github Project](https://github.com/Lora-net). It will be downloaded and compiled using git:
+
+As the "lora" user, do the following steps:
+
+`$ mkdir -p ~/LoRa/lora_gateway`
+
+`$ cd ~/LoRa/lora_gateway`
+
+`$ git clone https://github.com/Lora-net/lora_gateway.git`
+
+Configure the build file `libloragw/library.cfg` like this:
+
+`DEBUG_AUX= 0`
+
+`DEBUG_SPI= 0`
+
+`DEBUG_REG= 0`
+
+`DEBUG_HAL= 1`
+
+`DEBUG_GPS= 0`
+
+Now it is possible to compile and build the software. Within the ~/LoRa/lora_gateway directory:
+
+`$ make`
+
+This will make the Packet Forwarder ready.
+
+For normal operation, it is recommended to configure the Raspberry Pi3 to run automatically the Packet Forwarder at startup.
 
 ## The Network Server
 
