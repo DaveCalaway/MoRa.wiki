@@ -31,6 +31,15 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 ## The Node
 
 ## The Gateway
+As first test gateway we have chosen to follow the design realized by the "The Things Network" work group in Zurich (Switzerland) - the **ZH-TTN**.
+They have published the [complete project on their Github wiki](https://github.com/ttn-zh/ic880a-gateway/wiki).
+
+Our Gateway #1 components are:
+- **Raspberry Pi3** as host controller;
+- The IMST **IC880a** LoRa concentrator - [IC880a IMST web site](https://wireless-solutions.de/products/long-range-radio/ic880a.html)
+- The **connection backplane** between Raspberry and IC880a, developed by one of the TTN-ZH team members, Gonzalo Casas, and [available on Tindie](https://www.tindie.com/products/gnz/imst-ic880a-lorawan-backplane-kit/)
+- **868MHz antenna** - any antenna will be ok provided that it is designed for the 868MHZ ISM band. The antenna needs a adaptation cable to be connected to the micro-FL connector on the IC880a card.
+- An **electrical outdoor IP67 box** to include all the listed devices. We chose to take a fairly bigger SCAME box in order to possibly allocate more hardware in a possible on-the field deployment.
 
 ## The Network Server
 
