@@ -114,5 +114,23 @@ This will make the Packet Forwarder ready.
 For normal operation, it is recommended to configure the Raspberry Pi3 to run automatically the Packet Forwarder at startup.
 
 ## The Network Server
+As **Network Server** we are currently using a small PC. For testing purposes server hardware is not critical.
+The PC is (obviosuly :wink:) running Linux. Common distros are OK, such as latest versions of Ubuntu, Mint or Debian. 
+
+The Network Server plays the roles of **LoRa Server**, **Application Server** and **IoT Dashboard** all in one.
+For the LoRaWAN network controller we have chosen the Open Source [Loraserver.io suite](https://www.loraserver.io/). 
+
+This software set includes an additional component, the **LoRa Gateway Bridge**, as a separate daemon. This component is a middle layer between the LoRa Server and the gateways available geographically and is introduced so that the Loraserver component may communicate using a common **MQTT broker** internally and still exposing a standard **UDP interface** towards the gateways. 
+
+For the Loraserver.io software components installation we followed 100% the installation guides available on the LoraServer.io website:
+
+* [Gateway Bridge](https://www.loraserver.io/lora-gateway-bridge/overview/)
+* [LoRa Server](https://www.loraserver.io/loraserver/overview/)
+* [Application Server](https://www.loraserver.io/lora-app-server/overview/)
+
+Therefore we will not repeate them here.
+
+As IoT dashboard we are using the Open Source platform [Thingsboard](https://thingsboard.io/). Thingsboard allows for both **local in-premise installation** or as cloud based usage through the **Amazon WS**  infrastructure. Of course we have chosen the hardest route :wink:, and we have installed the local package on the Network Server.
+
 
 ## #1 Demo implementation
