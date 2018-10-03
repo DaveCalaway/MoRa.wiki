@@ -69,17 +69,18 @@ Add the line `lora ALL=(ALL) NOPASSWD: ALL`
 For the software installation it is needed to have the Raspberry Pi3 connected to the Internet. Just connect the ETH interface to an Internet router. You can also use the on-board WiFi interface, but remember to deactivate it before actual LoRa operation.
 
 Make sure you have an updated Raspbian installation
-
-`$ sudo apt-get update`
-
-`$ sudo apt-get upgrade`
+```
+$ sudo apt-get update`
+$ sudo apt-get upgrade`
+```
 
 It is neccessary to **activate the SPI** functionaity in the Raspberry Pi using the `raspi-config` utility.
 It is also recommended to activate the locales for english (GB) and italian (IT) localization by:
 
-`$ sudo dpkg-reconfigure locales`
-
-`$ sudo dpkg-reconfigure tzdata`
+```
+$ sudo dpkg-reconfigure locales`
+$ sudo dpkg-reconfigure tzdata`
+```
 
 You will need the git software to compile the **Packet Forwarder** software.
 
@@ -90,21 +91,20 @@ For the subsequent software installation it is recommended to follow from chapte
 The needed software, including the **Packet Forwarder**, is available from the [LoRa Net Github Project](https://github.com/Lora-net). It will be downloaded and compiled using git:
 
 As the "lora" user, do the following steps:
-
-`$ mkdir -p ~/LoRa/lora_gateway`
-
-`$ cd ~/LoRa/lora_gateway`
-
-`$ git clone https://github.com/Lora-net/lora_gateway.git`
+```
+$ mkdir -p ~/LoRa/lora_gateway`
+$ cd ~/LoRa/lora_gateway`
+$ git clone https://github.com/Lora-net/lora_gateway.git`ù
+```
 
 Configure the build file `libloragw/library.cfg` like this:
-
-`DEBUG_AUX= 0`<br/>
-`DEBUG_SPI= 0`<br/>
-`DEBUG_REG= 0`<br/>
-`DEBUG_HAL= 1`<br/>
-`DEBUG_GPS= 0`
-
+```
+DEBUG_AUX= 0
+DEBUG_SPI= 0
+DEBUG_REG= 0
+DEBUG_HAL= 1
+DEBUG_GPS= 0
+```
 Now it is possible to compile and build the software. Within the ~/LoRa/lora_gateway directory:
 
 `$ make`
@@ -115,7 +115,7 @@ For normal operation, it is recommended to configure the Raspberry Pi3 to run au
 
 ## The Network Server
 As **Network Server** we are currently using a small PC. For testing purposes server hardware is not critical.
-The PC is (obviosuly :wink:) running Linux. Common distros are OK, such as latest versions of Ubuntu, Mint or Debian. 
+The PC is (obviously :wink:) running Linux. Common distros are OK, such as latest versions of Ubuntu, Mint or Debian. 
 
 The Network Server plays the roles of **LoRa Server**, **Application Server** and **IoT Dashboard** all in one.
 For the LoRaWAN network controller we have chosen the Open Source [Loraserver.io suite](https://www.loraserver.io/). 
@@ -128,9 +128,34 @@ For the Loraserver.io software components installation we followed 100% the inst
 * [LoRa Server](https://www.loraserver.io/loraserver/overview/)
 * [Application Server](https://www.loraserver.io/lora-app-server/overview/)
 
-Therefore we will not repeate them here.
+Therefore we will not repeat them here.
 
-As IoT dashboard we are using the Open Source platform [Thingsboard](https://thingsboard.io/). Thingsboard allows for both **local in-premise installation** or as cloud based usage through the **Amazon WS**  infrastructure. Of course we have chosen the hardest route :wink:, and we have installed the local package on the Network Server.
+### Configuring the LoRA Gateways to connect the Network Server
+It is necessary to tell the Packet Forwarder on all deployed LoRa gateways which is the Network Server IP address. This IP address must be reachable from the gateways and vice-versa, so usually they are in the same address sub-net.
 
+This is done on the Raspberry gateway host, by configuring the `global_conf.json` file in the `~/LoRa/lora_gateway/bin` directory
+
+```
+"gateway_conf": {
+                "server_address": "127.0.0.1",  <-- IP del GATEWAY BRIDGE installato in locale!
+                "serv_port_up": 1700,
+                "serv_port_down": 1700,
+                "servers": [ {
+                        "server_address": "127.0.0.1",
+                        "serv_port_up": 1700,
+                        "serv_port_down": 1700,
+                        "serv_enabled": true
+                } ]
+        }
+```
+
+As IoT dashboard we are using the Open Source platform [Thingsboard](https://thingsboard.io/). Thingsboard allows for both **local in-premise installation** or as cloud based usage through the **Amazon WS**  infrastructure. 
+Of course we have chosen the hardest route :wink:, and we have installed the local package on the Network Server.
+Thingsboard has a detailed [installation guide on its website](https://thingsboard.io/docs/user-guide/install/linux/), therefore it is recommended to follow that.
 
 ## #1 Demo implementation
+
+As first demo for end-2-end test purpose we have implemented a IoT classic about simple applications, that is a **LoRaWAN connected temperature & humidity sensor**.
+
+The sensor node implementation is described above.
+
