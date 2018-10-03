@@ -229,7 +229,7 @@ The sensor node implementation is described [above](https://github.com/DaveCalaw
 ### The data packet over LoRA
 LoRa communication is fully oriented to the minimal usage of energy by the remote sensors. Besides the inherent low power required to establish the radio link with the gateway, every possible care must be taken to reduce  power consumption at the remote node. Data transmission is one of the most power consuming operation performed by the remote node, therefore it is important to reduce transmit time to the very minimum possible.
 
-In our [Arduino code](https://github.com/DaveCalaway/MoRa/tree/master/Devices/Arduino/LoraWAN/otaa-DHT22), we have reduced the amound transmitted data **to only 3 bytes**:
+In our [Arduino code](https://github.com/DaveCalaway/MoRa/tree/master/Devices/Arduino/LoraWAN/otaa-DHT22), we have reduced the amount of transmitted data **to only 3 bytes**:
 * One byte for the temperature
 * One byte for the relative humidity
 * A terminating '\0' character
