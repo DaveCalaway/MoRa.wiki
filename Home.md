@@ -70,16 +70,16 @@ For the software installation it is needed to have the Raspberry Pi3 connected t
 
 Make sure you have an updated Raspbian installation
 ```
-$ sudo apt-get update`
-$ sudo apt-get upgrade`
+$ sudo apt-get update
+$ sudo apt-get upgrade
 ```
 
 It is neccessary to **activate the SPI** functionaity in the Raspberry Pi using the `raspi-config` utility.
 It is also recommended to activate the locales for english (GB) and italian (IT) localization by:
 
 ```
-$ sudo dpkg-reconfigure locales`
-$ sudo dpkg-reconfigure tzdata`
+$ sudo dpkg-reconfigure locales
+$ sudo dpkg-reconfigure tzdata
 ```
 
 You will need the git software to compile the **Packet Forwarder** software.
@@ -92,9 +92,9 @@ The needed software, including the **Packet Forwarder**, is available from the [
 
 As the "lora" user, do the following steps:
 ```
-$ mkdir -p ~/LoRa/lora_gateway`
-$ cd ~/LoRa/lora_gateway`
-$ git clone https://github.com/Lora-net/lora_gateway.git`ù
+$ mkdir -p ~/LoRa/lora_gateway
+$ cd ~/LoRa/lora_gateway
+$ git clone https://github.com/Lora-net/lora_gateway.git
 ```
 
 Configure the build file `libloragw/library.cfg` like this:
