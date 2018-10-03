@@ -173,9 +173,13 @@ bind="0.0.0.0:8002"
 ```
 Therefore, the web interface of the Application server will be accessed by a browser at the address:
 
-https://<network_server_ip>:8002/
+`https://<network_server_ip>:8002`
 
 Here the server Admin can login to manage the overal configuration.
+
+<p align="center">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/LoraServer.png" />
+</p>
 
 ### The LoRa Server data model
 Loraserver configuration follows a data model which organizes items needed to implement an end-2-end application over a LoRaWAN network
