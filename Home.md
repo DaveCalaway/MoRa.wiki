@@ -133,15 +133,15 @@ Therefore we will not repeat them here.
 ### Configuring the LoRA Gateways to connect the Network Server
 It is necessary to tell the Packet Forwarder on all deployed LoRa gateways which is the Network Server IP address. This IP address must be reachable from the gateways and vice-versa, so usually they are in the same address sub-net.
 
-This is done on the Raspberry gateway host, by configuring the `global_conf.json` file in the `~/LoRa/lora_gateway/bin` directory
+This is done on the Raspberry gateway host, by configuring the `server_address` settings inside the "gateway_conf" section of the `global_conf.json` file in the `~/LoRa/lora_gateway/bin` directory
 
 ```
 "gateway_conf": {
-                "server_address": "127.0.0.1",  <-- IP del GATEWAY BRIDGE installato in locale!
+                "server_address": "192.168.1.14", 
                 "serv_port_up": 1700,
                 "serv_port_down": 1700,
                 "servers": [ {
-                        "server_address": "127.0.0.1",
+                        "server_address": "192.168.1.14",
                         "serv_port_up": 1700,
                         "serv_port_down": 1700,
                         "serv_enabled": true
