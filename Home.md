@@ -43,6 +43,13 @@ Our Gateway #1 components are:
 
 The integration and installation guide is fully on the [TTN-ZH wiki](https://github.com/ttn-zh/ic880a-gateway/wiki), so please follow that carefully.
 
+<p align="center">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/GW_box.jpg" width="480" />
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/RPI_in_box.jpg" width="640" />
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/RPI_BCKP.jpg" width="480" />
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/IC880_BOX.jpg" width="640" />
+</p>
+
 If using the **connection backplane**, be **careful to connect the Raspberry pins in the correct alignment**: that's because when mounting it, the connector on the Raspberry is hidden under the backplane and not easily visible.
 
 
