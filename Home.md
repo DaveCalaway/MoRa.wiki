@@ -130,6 +130,52 @@ For the Loraserver.io software components installation we followed 100% the inst
 
 Therefore we will not repeat them here.
 
+The Network Server installation requires the installation of a **MQTT Broker**. The widely used **Mosquitto** broker is suitable for the purpose. It can be installed in the Network Server as a common linux software package:
+
+```
+$ apt-get install mosquitto
+$ apt-get install mosquitto-clients
+```
+The Mosquitto MQTT Broker is by default configured to listen on the 1883 TCP port.
+This port is then set inside the  the Application Server configuration file `/etc/lora-app-server/lora-app-server.toml`:
+
+```
+[application_server]
+...
+[application_server.integration.mqtt] 
+... 
+server="tcp://localhost:1883"
+```
+
+The Application Server exposes an HTTPS web interface to manage the configuration of the IoT applications integrated in the system. This interface is configured inside the Application Server configuration file `/etc/lora-app-server/lora-app-server.toml`:
+
+```
+[application_server]
+...
+[application_server.external_api]
+... 
+bind="0.0.0.0:8002"
+```
+Therefore, the web interface of the Application server will be accessed by a browser at the address:
+
+https://<network_server_ip>:8002/
+
+Here the server Admin can login to manage the overal configuration.
+
+### The LoRa Server data model
+Loraserver configuration follows a data model which organizes items needed to implement an end-2-end application over a LoRaWAN network
+Below there is a summary of the model entities and they relation, to serve as a guide for the Loraserver configuration:
+
+* **Organizations**: an Organization represents an entity that owns key items of a LoRa infrastructure: Applications, Gateways and Users. It also owns configuration templates for Applications, called Service Profiles, and for Devices, called Device Profiles.
+* **Applications**: an Application belongs to one Organization and is associated to one of the possible Service Profiles. 
+* **Gateways**: each Gateway belongs to one Organization and is identified by the MAC, which is the string obtained by its interface MAC Address
+* **Users**: each User belongs to one Organization and is enabled to access the Application Server data. It may have Admin privileges
+* **Devices**: a Device represents a remote node connected to the network via LoRa. It is associated to one of the possible Device Profiles. Each Device belongs to an Application. Each device is uniquely identified by the **DevEUI**. The **DevEUI** must be unique in a Network and in general is assigned by the LoRa Network manager.
+When the device registers itself into a LoRa Network (using the **Over-the-Air Activation (OTAA)** mode), it must specify the **AppKey**, a kind of "passkey" to get connected to the right Application. The **AppKey** is configured for each device.
+
+It is important to remember that **DevEUI** and **AppKey** must be **properly configured on the remote note** in order to make the OTAA registration successul.
+
+
 ### Configuring the LoRA Gateways to connect the Network Server
 It is necessary to tell the Packet Forwarder on all deployed LoRa gateways which is the Network Server IP address. This IP address must be reachable from the gateways and vice-versa, so usually they are in the same address sub-net.
 
@@ -197,5 +243,4 @@ function Decode(fPort, bytes) {
   return myObject;
 }
 ```
-
-For this reason it is necessary to configure a **decoder** for the application to apply the translation
+This piece of code has the effect to modify the JSON so that two additional fields **"temp"** and **"hum"** are added in the JSON data object, derived by reading the 2 bytes transmitted by the remote node.
