@@ -50,8 +50,9 @@ Even if there is possibility to connect the RPi3 using its WiFi interface, it is
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/RPI_in_box.jpg" width="640" />
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/RPI_BCKP.jpg" width="480" />
 </p>
+
 When using the **connection backplane**, be **careful to connect the Raspberry pins in the correct alignment**: that's because when mounting it, the connector on the Raspberry is hidden under the backplane and not easily visible.
-<br/><br/>
+
 <p align="center">
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/IC880_BOX.jpg" width="640" />
 </p>
@@ -84,9 +85,9 @@ You will need the git software to compile the **Packet Forwarder** software.
 
 `$ sudo apt-get install git`
 
-For the subsequent software installation it is recommended to follow from chapter 2 of the "IC880 Quick Start Guide" PDF file. It can be found on the Internet, [for example here](https://webshop.ideetron.nl/Files/3/1000/1211/Attachments/Product/g8VXtyg094107xP4XTa4Ot095y24E31j.pdf).
+For the subsequent software installation it is recommended to follow from chapter 2 of the **"IC880a Quick Start Guide"** PDF file. It can be found on the Internet, [for example here](https://webshop.ideetron.nl/Files/3/1000/1211/Attachments/Product/g8VXtyg094107xP4XTa4Ot095y24E31j.pdf).
 
-The needed software, including the Packet Forwarder, is available from the [LoRa Net Github Project](https://github.com/Lora-net). It will be downloaded and compiled using git:
+The needed software, including the **Packet Forwarder**, is available from the [LoRa Net Github Project](https://github.com/Lora-net). It will be downloaded and compiled using git:
 
 As the "lora" user, do the following steps:
 
@@ -98,14 +99,10 @@ As the "lora" user, do the following steps:
 
 Configure the build file `libloragw/library.cfg` like this:
 
-`DEBUG_AUX= 0`
-
-`DEBUG_SPI= 0`
-
-`DEBUG_REG= 0`
-
-`DEBUG_HAL= 1`
-
+`DEBUG_AUX= 0`<br/>
+`DEBUG_SPI= 0`<br/>
+`DEBUG_REG= 0`<br/>
+`DEBUG_HAL= 1`<br/>
 `DEBUG_GPS= 0`
 
 Now it is possible to compile and build the software. Within the ~/LoRa/lora_gateway directory:
