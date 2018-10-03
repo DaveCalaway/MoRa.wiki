@@ -30,6 +30,17 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 
 ## The Node
 
+For the implementation of the LoRa remote node we have employed the following components:
+
+* **Arduino Mini** accessed by means of an FTDI serial interface
+* **HopeRF RF96H** LoRa TX/RX module (see [HopeRF website about LoRa transceiver](http://www.hoperf.com/rf_transceiver/lora/)
+
+Here is the breadboard level implementation of the node:
+
+<p align="center">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/Node1.jpg" width="640">
+</p>
+
 ## The Gateway
 As first test gateway we have chosen to follow the design realized by the "The Things Network" work group in Zurich (Switzerland) - the **ZH-TTN**.
 They have published the [complete project on their Github wiki](https://github.com/ttn-zh/ic880a-gateway/wiki).
