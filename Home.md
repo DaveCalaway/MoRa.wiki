@@ -36,10 +36,14 @@ For the implementation of the LoRa remote node we have employed the following co
 * **HopeRF RF96H** LoRa TX/RX module (see [HopeRF website about LoRa transceiver](http://www.hoperf.com/rf_transceiver/lora/)
 
 Here is the breadboard level implementation of the node:
-
 <p align="center">
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/Node1.jpg" width="640">
 </p>
+
+The Arduino Software is derived from the open source project [LMIC](https://github.com/matthijskooijman/arduino-lmic) available on Github. **LMIC** has been developed to integrate Arduino to **The Things Network** infastructure, but can be used for any LoRa network with very few changes.
+
+The Arduino code we used is available in this repository under the [Devices/Arduino/LoraWAN/otaa-DHT22](https://github.com/DaveCalaway/MoRa/tree/master/Devices/Arduino/LoraWAN/otaa-DHT22) folder and is a direct porting of the LMIC code (there are still references to **TTN** in the comments).
+In particulra it is necessary to configure two important identifier to ensure proper registration into the LoRa network: the **DevEUI** and the **AppKey**. See [below](https://github.com/DaveCalaway/MoRa/wiki/Home/_edit#the-lora-server-data-model) for explanation about these two items.
 
 ## The Gateway
 As first test gateway we have chosen to follow the design realized by the "The Things Network" work group in Zurich (Switzerland) - the **ZH-TTN**.
@@ -255,3 +259,16 @@ function Decode(fPort, bytes) {
 }
 ```
 This piece of code has the effect to modify the JSON so that two additional fields **"temp"** and **"hum"** are added in the JSON data object, derived by reading the 2 bytes transmitted by the remote node.
+
+## Tests
+Initial tests have been carried out at the [MakeIt Modena](https://www.comune.modena.it/makeitmodena) maker space. Indoor radio coverage test have been performed with positive results by moving the node around in the same floor and also down to the lower floor of the MakeIt building.
+
+Here are a couple of pictures of the testing activities with successful end-2-end integration 
+
+(more pictures will follow...)
+
+<p align="center">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/test01.jpg" width="640">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/test02.jpg" width="640">
+</p>
+
