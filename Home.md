@@ -35,6 +35,12 @@ For the implementation of the LoRa remote node we have employed the following co
 * **Arduino Mini** accessed by means of an FTDI serial interface
 * **HopeRF RF96H** LoRa TX/RX module (see [HopeRF website about LoRa transceiver](http://www.hoperf.com/rf_transceiver/lora/)
 
+The node schematic is available in this repository under [Devices/Arduino/LoraWAN/Arduino%20_connections](https://github.com/DaveCalaway/MoRa/tree/master/Devices/Arduino/LoraWAN/Arduino%20_connections)
+
+<p align="center">
+<img src="https://github.com/DaveCalaway/MoRa/blob/master/Devices/Arduino/LoraWAN/Arduino%20_connections/Arduino_connection_bb.jpg" width="640">
+</p>
+
 Here is the breadboard level implementation of the node:
 <p align="center">
 <img src="https://github.com/DaveCalaway/MoRa/blob/master/Docs/Images/Node1.jpg" width="640">
