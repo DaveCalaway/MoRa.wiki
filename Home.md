@@ -28,10 +28,10 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 
 Following pages provide more details on our implementations and testing activities
 
-The [[Minimalistic Node]]
+[[The Minimalistic Node]]
 
-The [[Gateway No.1]]
+[[The Gateway No.1]]
 
-The [[Network Server]]
+[[The Network Server]]
 
 [[Testing Activities]]
