@@ -31,7 +31,7 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 Following pages provide more details on our implementations and testing activities
 
 The [[Minimalistic Node]]
-The [[Gateway]]
+The [[Gateway No.1]]
 
 ## The Network Server
 As **Network Server** we are currently using a small PC. For testing purposes server hardware is not critical.
