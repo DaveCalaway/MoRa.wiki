@@ -1,4 +1,4 @@
-## #1 Demo
+## First testing demo
 
 As first demo for end-2-end test purpose we have implemented a IoT classic about simple applications, that is a **LoRaWAN connected temperature & humidity sensor**. 
 
