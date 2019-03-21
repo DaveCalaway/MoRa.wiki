@@ -30,7 +30,7 @@ Our implementation includes a **node**, a **gateway** and **Network Server** hav
 
 Following pages provide more details on our implementations and testing activities
 
-The [[Minimalisti Node]] 
+The [[Minimalistic Node]] 
 
 ## The Gateway
 As first test gateway we have chosen to follow the design realized by the "The Things Network" work group in Zurich (Switzerland) - the **ZH-TTN**.
